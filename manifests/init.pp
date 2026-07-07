@@ -24,6 +24,8 @@ class postfix {
   }
   service { 'postfix':
     ensure  => 'running',
-    require => Exec['postfix']
+    enable  => true,
+    require => Exec['postfix'],
+    subscribe => Package['postfix'],
   }
 }
